@@ -8,9 +8,11 @@
   <meta name="keywords" content="life coach, somatic healing, cognitive behavioral therapy, yoga, meditation, mindfulness">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/index.css">
 </head>
 <body>
+  
   <button class="theme-toggle" aria-label="Toggle Theme">
     <i class="fas fa-moon"></i>
   </button>
@@ -18,7 +20,7 @@
   <header>
     <div class="logo-container">
       <a href="index.html" aria-label="Go to homepage">
-        <img src="logo.png" alt="Sukhwinder Singh Logo" class="logo">
+        <img src="img/logo.png" alt="Sukhwinder Singh Logo" class="logo">
       </a>
     </div>
     <div class="header-text">
@@ -38,7 +40,7 @@
     <section id="about" class="about">
       <h2>About Me</h2>
       <p>My journey into holistic healing began with my own search for balance and well-being. Through years of study and practice in somatic healing, cognitive behavioral therapy, and ancient spiritual traditions, I discovered the profound power of integrating mind, body, and spirit. I am a certified life coach, and I'm passionate about guiding others on their path to self-discovery and fulfillment.</p>
-      <p>My approach is rooted in the belief that true transformation comes from within. I combine modern psychological techniques with timeless wisdom to help you navigate life's challenges, overcome limiting beliefs, and unlock your full potential. I am certified in...</p>
+      <p>My approach is rooted in the belief that true transformation comes from within. I combine modern psychological techniques with timeless wisdom to help you navigate life's challenges, overcome limiting beliefs, and unlock your full potential.</p>
     </section>
 
     <section id="services" class="services">
@@ -49,16 +51,16 @@
           <h3>Somatic Healing</h3>
           <p>Release stored trauma and stress, reconnect with your body, and experience deep emotional healing.</p>
         </a>
-        <div class="service-card floating">
+        <a href="cbt.html" class="service-card floating">
           <i class="fas fa-brain"></i>
           <h3>Cognitive Behavioral Therapy</h3>
           <p>Identify and reframe negative thought patterns to cultivate a more positive and resilient mindset.</p>
-        </div>
-        <div class="service-card floating">
+        </a>
+        <a href="yoga-meditation.html" class="service-card floating">
           <i class="fas fa-spa"></i>
           <h3>Yoga & Meditation</h3>
           <p>Cultivate inner peace and self-awareness through the transformative practices of yoga and meditation.</p>
-        </div>
+        </a>
       </div>
     </section>
 
@@ -72,59 +74,6 @@
   <footer>
     <p>&copy; 2023 Sukhwinder Singh. All rights reserved.</p>
   </footer>
-
-  <script>
-    // Theme Toggle Logic
-    const themeToggle = document.querySelector('.theme-toggle');
-    const body = document.body;
-
-    // Function to set the theme
-    const setTheme = (isDark) => {
-      if (isDark) {
-        body.setAttribute('data-theme', 'dark');
-        localStorage.setItem('theme', 'dark');
-      } else {
-        body.removeAttribute('data-theme');
-        localStorage.setItem('theme', 'light');
-      }
-      updateThemeIcon(isDark);
-    };
-
-    // Function to update the theme icon
-    const updateThemeIcon = (isDark) => {
-      const icon = themeToggle.querySelector('i');
-      icon.classList.toggle('fa-moon', !isDark);
-      icon.classList.toggle('fa-sun', isDark);
-    };
-
-    // Event listener for theme toggle
-    themeToggle.addEventListener('click', () => {
-      const isDark = body.getAttribute('data-theme') === 'dark';
-      setTheme(!isDark);
-    });
-
-    // Load saved theme
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'dark') {
-      setTheme(true);
-    } else {
-      setTheme(false);
-    }
-
-    // Scroll Animations
-    const sections = document.querySelectorAll('.about, .services, .contact');
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.1 });
-
-    sections.forEach(section => {
-      observer.observe(section);
-    });
-  </script>
+  <script src="js/scripts.js"></script>
 </body>
 </html>

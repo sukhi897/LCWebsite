@@ -6,9 +6,11 @@
   <title>Contact - Sukhwinder</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  
   <button class="theme-toggle" aria-label="Toggle Theme">
     <i class="fas fa-moon"></i>
   </button>
@@ -16,7 +18,7 @@
   <header>
     <div class="logo-container">
       <a href="index.html" aria-label="Go to homepage">
-        <img src="logo.png" alt="Sukhwinder Singh Logo" class="logo">
+        <img src="img/logo.png" alt="Sukhwinder Singh Logo" class="logo">
       </a>
     </div>
     <div class="header-text">
@@ -49,87 +51,12 @@
 
         <button type="submit">Send Message</button>
       </form>
-
-      <script>
-        document.getElementById("contactForm").addEventListener("submit", async (e) => {
-          e.preventDefault();
-
-          const formData = new FormData(e.target);
-          const data = Object.fromEntries(formData.entries());
-
-          try {
-            const submitButton = e.target.querySelector('button[type="submit"]');
-            submitButton.textContent = 'Sending...'; // change button text
-            submitButton.disabled = true; // disable the button
-
-            const response = await fetch(e.target.action, {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify(data),
-            });
-
-            if (response.ok) {
-              alert("Message sent successfully!");
-              e.target.reset(); // Clear the form
-            } else {
-              alert("Failed to send message. Please try again.");
-            }
-          } catch (error) {
-            console.error("Error:", error);
-            alert("An error occurred. Please try again.");
-          } finally {
-            const submitButton = e.target.querySelector('button[type="submit"]');
-            submitButton.textContent = 'Send Message'; // restore button text
-            submitButton.disabled = false; // enable the button
-          }
-        });
-      </script>
     </section>
   </main>
 
   <footer>
     <p>&copy; 2023 Sukhwinder Singh. All rights reserved.</p>
   </footer>
-
-  <script>
-    // Theme Toggle Logic
-    const themeToggle = document.querySelector('.theme-toggle');
-    const body = document.body;
-
-    // Function to set the theme
-    const setTheme = (isDark) => {
-      if (isDark) {
-        body.setAttribute('data-theme', 'dark');
-        localStorage.setItem('theme', 'dark');
-      } else {
-        body.removeAttribute('data-theme');
-        localStorage.setItem('theme', 'light');
-      }
-      updateThemeIcon(isDark);
-    };
-
-    // Function to update the theme icon
-    const updateThemeIcon = (isDark) => {
-      const icon = themeToggle.querySelector('i');
-      icon.classList.toggle('fa-moon', !isDark);
-      icon.classList.toggle('fa-sun', isDark);
-    };
-
-    // Event listener for theme toggle
-    themeToggle.addEventListener('click', () => {
-      const isDark = body.getAttribute('data-theme') === 'dark';
-      setTheme(!isDark);
-    });
-
-    // Load saved theme
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'dark') {
-      setTheme(true);
-    } else {
-      setTheme(false);
-    }
-  </script>
+  <script src="js/scripts.js"></script>
 </body>
 </html>

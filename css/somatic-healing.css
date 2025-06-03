@@ -1,0 +1,75 @@
+/* css/somatic-healing.css */
+
+.hero-image {
+  padding: 60px 20px;
+}
+
+/* Somatic Details Section */
+.somatic-details {
+  background: var(--card-bg);
+  margin: 20px auto;
+  max-width: 1000px;
+  border-radius: 10px;
+  box-shadow: var(--card-shadow);
+  padding: 40px;
+}
+
+.somatic-details h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.somatic-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.somatic-image img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* Principles and Benefits Sections */
+.principles-and-benefits {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  /* Space between Principles and Benefits */
+}
+
+.principles,
+.benefits {
+  margin-top: 0;
+  /* Remove top margin */
+}
+
+.principles h3 {
+  padding-bottom: 20px;
+}
+
+/* Call to Action */
+.cta {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.cta p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+.cta .cta-button {
+  display: inline-block;
+  background: #6a11cb;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-weight: 600;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.cta .cta-button:hover {
+  background: #2575fc;
+}

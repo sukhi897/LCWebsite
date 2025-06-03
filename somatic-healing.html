@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Somatic Healing - Sukhwinder</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="somatic-healing.css">
+  <link rel="stylesheet" href="css/somatic-healing.css">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body>
+
   <button class="theme-toggle" aria-label="Toggle Theme">
     <i class="fas fa-moon"></i>
   </button>
@@ -16,7 +20,7 @@
   <header>
     <div class="logo-container">
       <a href="index.html" aria-label="Go to homepage">
-        <img src="logo.png" alt="Sukhwinder Singh Logo" class="logo">
+        <img src="img/logo.png" alt="Sukhwinder Singh Logo" class="logo">
       </a>
     </div>
     <div class="header-text hero-image">
@@ -34,38 +38,69 @@
   <main>
     <section class="somatic-details">
       <div class="somatic-content">
-          <div class="somatic-text">
-            <h2>What is Somatic Healing?</h2>
-            <p>Somatic healing is a therapeutic approach that focuses on the connection between the mind and body. It involves techniques that help release trauma, stress, and emotional blockages stored in the body.</p>
-          </div>
-          <div class="somatic-image">
-            <img src="somatic-healing.jpeg" alt="Somatic Healing illustration" />
-          </div>
+        <div class="somatic-text">
+          <h2>What is Somatic Healing?</h2>
+          <p>Somatic healing is a therapeutic approach that focuses on the connection between the mind and body. It
+            involves techniques that help release trauma, stress, and emotional blockages stored in the body.</p>
+        </div>
+        <div class="somatic-image">
+          <img src="img/somatic-healing.jpeg" alt="Somatic Healing illustration" />
+        </div>
       </div>
 
       <div class="principles-and-benefits">
         <div class="principles">
           <h3>Key Principles</h3>
           <div class="principle-cards">
-            <div class="principle-card" data-description="Paying attention to physical sensations.">
-              <i class="fas fa-eye"></i>
-              <h4>Body Awareness</h4>
-              <p class="principle-description">Paying attention to physical sensations.</p>
+            <div class="principle-card">
+              <div class="principle-card-inner">
+                <div class="principle-card-front">
+                  <i class="fas fa-eye"></i>
+                  <h4>Body Awareness</h4>
+                </div>
+                <div class="principle-card-back">
+                  <p class="principle-description">Paying attention to physical sensations.</p>
+                </div>
+              </div>
             </div>
-            <div class="principle-card" data-description="Using gentle movements to release tension.">
-              <i class="fas fa-running"></i>
-              <h4>Movement</h4>
-              <p class="principle-description">Using gentle movements to release tension.</p>
+
+
+            <div class="principle-card">
+              <div class="principle-card-inner">
+                <div class="principle-card-front">
+                  <i class="fas fa-running"></i>
+                  <h4>Movement</h4>
+                </div>
+                <div class="principle-card-back">
+                  <p class="principle-description">Using gentle movements to release tension.</p>
+                </div>
+              </div>
             </div>
-            <div class="principle-card" data-description="Employing breathing techniques to regulate the nervous system.">
-              <i class="fas fa-wind"></i>
-              <h4>Breathwork</h4>
-              <p class="principle-description">Employing breathing techniques to regulate the nervous system.</p>
+
+
+            <div class="principle-card">
+              <div class="principle-card-inner">
+                <div class="principle-card-front">
+                  <i class="fas fa-wind"></i>
+                  <h4>Breathwork</h4>
+                </div>
+                <div class="principle-card-back">
+                  <p class="principle-description">Employing breathing techniques to regulate the nervous system.</p>
+                </div>
+              </div>
             </div>
-            <div class="principle-card" data-description="Integrating present-moment awareness.">
-              <i class="fas fa-brain"></i>
-              <h4>Mindfulness</h4>
-              <p class="principle-description">Integrating present-moment awareness.</p>
+
+
+            <div class="principle-card">
+              <div class="principle-card-inner">
+                <div class="principle-card-front">
+                  <i class="fas fa-brain"></i>
+                  <h4>Mindfulness</h4>
+                </div>
+                <div class="principle-card-back">
+                  <p class="principle-description">Integrating present-moment awareness.</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -91,44 +126,7 @@
   <footer>
     <p>&copy; 2023 Sukhwinder Singh. All rights reserved.</p>
   </footer>
-
-  <script>
-    // Theme Toggle Logic
-    const themeToggle = document.querySelector('.theme-toggle');
-    const body = document.body;
-
-    // Function to set the theme
-    const setTheme = (isDark) => {
-      if (isDark) {
-        body.setAttribute('data-theme', 'dark');
-        localStorage.setItem('theme', 'dark');
-      } else {
-        body.removeAttribute('data-theme');
-        localStorage.setItem('theme', 'light');
-      }
-      updateThemeIcon(isDark);
-    };
-
-    // Function to update the theme icon
-    const updateThemeIcon = (isDark) => {
-      const icon = themeToggle.querySelector('i');
-      icon.classList.toggle('fa-moon', !isDark);
-      icon.classList.toggle('fa-sun', isDark);
-    };
-
-    // Event listener for theme toggle
-    themeToggle.addEventListener('click', () => {
-      const isDark = body.getAttribute('data-theme') === 'dark';
-      setTheme(!isDark);
-    });
-
-    // Load saved theme
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'dark') {
-      setTheme(true);
-    } else {
-      setTheme(false);
-    }
-  </script>
+  <script src="js/scripts.js"></script>
 </body>
+
 </html>
