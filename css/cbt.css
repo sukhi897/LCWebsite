@@ -47,7 +47,11 @@
     padding-bottom: 20px;
   }
   
-  /* Call to Action */
+  @media (max-width: 768px) {
+    .cbt-content {
+      grid-template-columns: 1fr;
+    }
+  }
   .cta {
     text-align: center;
     margin-top: 40px;

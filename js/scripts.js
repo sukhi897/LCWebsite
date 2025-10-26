@@ -54,6 +54,8 @@ sections.forEach(section => {
 
 // Contact Form Submission (moved from contact.html)
 const contactForm = document.getElementById("contactForm");
+const formStatus = document.getElementById("form-status");
+
 if (contactForm) {
   contactForm.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -75,14 +77,17 @@ if (contactForm) {
       });
 
       if (response.ok) {
-        alert("Message sent successfully!");
+        formStatus.textContent = "Message sent successfully!";
+        formStatus.style.color = "green";
         e.target.reset(); // Clear the form
       } else {
-        alert("Failed to send message. Please try again.");
+        formStatus.textContent = "Failed to send message. Please try again.";
+        formStatus.style.color = "red";
       }
     } catch (error) {
       console.error("Error:", error);
-      alert("An error occurred. Please try again.");
+      formStatus.textContent = "An error occurred. Please try again.";
+      formStatus.style.color = "red";
     } finally {
       const submitButton = e.target.querySelector('button[type="submit"]');
       submitButton.textContent = 'Send Message'; // restore button text
